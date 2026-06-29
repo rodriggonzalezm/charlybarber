@@ -1,1 +1,70 @@
-{% extends 'base.html' %}{% load static %}{% block content %}<section class="hero" style="background-image:linear-gradient(90deg,#11100ef2 0%,#11100eb8 38%,#11100e22 75%),url('{% static 'images/hero-barbershop.png' %}')"><div><span class="eyebrow">BARBERÍA & TATTOO · PLOTTIER</span><h1>Tu estilo.<br><em>Tu momento.</em></h1><p>Cortes precisos, actitud propia y una experiencia diseñada alrededor de vos.</p><div class="hero-actions"><a class="btn copper" href="{% url 'booking' %}">Reservar ahora</a><a class="text-link" href="https://www.instagram.com/joelbarbershop25" target="_blank">Ver Instagram ↗</a></div><div class="rating"><strong>5.0</strong><span>★★★★★<small>Valoración en Google</small></span></div></div></section><section class="manifest"><span>NO ES SÓLO UN CORTE</span><h2>Es la forma en que<br>salís al mundo.</h2><p>Atención personalizada, detalle en cada línea y un espacio donde barbería y cultura tattoo se encuentran.</p></section><section id="servicios" class="services"><header><span class="eyebrow">NUESTROS SERVICIOS</span><h2>Elegí tu próxima versión.</h2></header><div class="service-grid">{% for service in shop.services.all %}{% if service.active %}<article><span>0{{forloop.counter}}</span><h3>{{service.name}}</h3><p>{{service.description}}</p><footer><b>${{service.price|floatformat:0}}</b><small>{{service.duration_minutes}} MIN</small></footer></article>{% endif %}{% endfor %}</div></section><section class="booking-cta"><div><span class="eyebrow">TU SILLA TE ESPERA</span><h2>Un turno.<br>Una hora para vos.</h2></div><div><p>Elegí servicio, profesional y horario. Sin llamadas, sin esperas.</p><a class="btn light" href="{% url 'booking' %}">Ver horarios disponibles</a></div></section><section id="ubicacion" class="location"><div><span class="eyebrow">ENCONTRANOS</span><h2>Córdoba 33<br>Plottier, Neuquén</h2><p>Lunes a sábado · Horarios configurables<br>Tel. 0299 656-5853</p><a class="text-link dark-link" href="https://www.google.com/maps/dir/?api=1&destination=-38.9573747,-68.2258417" target="_blank">Cómo llegar ↗</a></div><div class="map-card"><span>2QVF+3M</span><strong>PLOTTIER</strong><i>−38.9574 · −68.2258</i></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="charly-hero">
+  <img src="{% static 'images/charly-hero-night.png' %}" alt="">
+  <div class="hero-panel">
+    <span class="eyebrow">NEUQUÉN · BARBERÍA · PIERCING · TATTOO</span>
+    <h1>Charly Barber</h1>
+    <p>Cortes precisos, estética urbana y un local con carácter propio en Rodhe 1840.</p>
+    <div class="hero-actions">
+      <a class="btn flame" href="{% url 'booking' %}">Reservar turno</a>
+      <a class="text-link" href="https://www.instagram.com/charlybarber_nqn/" target="_blank">Instagram ↗</a>
+    </div>
+  </div>
+  <aside class="hero-stats">
+    <strong>14K</strong>
+    <span>Comunidad en Instagram</span>
+  </aside>
+</section>
+
+<section class="identity-strip">
+  <article><span>01</span><b>Corte</b><p>Degradés, clásicos y estilo personal.</p></article>
+  <article><span>02</span><b>Barba</b><p>Perfilado, terminación y cuidado.</p></article>
+  <article><span>03</span><b>Piercing & tattoo</b><p>Cultura de local, agenda y consulta.</p></article>
+</section>
+
+<section id="servicios" class="services alt-services">
+  <header>
+    <span class="eyebrow">SERVICIOS</span>
+    <h2>Elegí silla, horario y salí distinto.</h2>
+  </header>
+  <div class="service-grid">
+    {% for service in shop.services.all %}
+      {% if service.active %}
+        <article>
+          <span>0{{ forloop.counter }}</span>
+          <h3>{{ service.name }}</h3>
+          <p>{{ service.description }}</p>
+          <footer><b>${{ service.price|floatformat:0 }}</b><small>{{ service.duration_minutes }} MIN</small></footer>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="booking-cta cb-cta">
+  <div>
+    <span class="eyebrow">AGENDA ONLINE</span>
+    <h2>Tu próximo corte ya puede estar reservado.</h2>
+  </div>
+  <div>
+    <p>Seleccioná servicio, profesional, fecha y horario desde el celular. El panel interno también controla stock y finanzas del local.</p>
+    <a class="btn light" href="{% url 'booking' %}">Ver horarios</a>
+  </div>
+</section>
+
+<section id="ubicacion" class="location cb-location">
+  <div>
+    <span class="eyebrow">DÓNDE ESTAMOS</span>
+    <h2>Rodhe 1840<br>Neuquén</h2>
+    <p>Barbería, piercing y tattoo. WhatsApp 2996359238.</p>
+    <a class="text-link dark-link" href="https://www.google.com/maps/search/?api=1&query=Rodhe%201840%20Neuquen" target="_blank">Abrir mapa ↗</a>
+  </div>
+  <div class="neon-card">
+    <span>CB</span>
+    <strong>CHARLY</strong>
+    <i>Barber · Piercing · Tattoo</i>
+  </div>
+</section>
+{% endblock %}

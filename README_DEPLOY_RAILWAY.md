@@ -10,15 +10,15 @@ cd C:\ruta\del\proyecto
 git init
 git branch -M main
 git add .
-git commit -m "Deploy inicial Joel Barber"
-git remote add origin https://github.com/rodriggonzalezm/joelbarber.git
+git commit -m "Deploy inicial Charly Barber"
+git remote add origin https://github.com/tuusuario/charlybarber.git
 git push -u origin main
 ```
 
 Si el repositorio ya tenía commits:
 
 ```powershell
-git remote set-url origin https://github.com/rodriggonzalezm/joelbarber.git
+git remote set-url origin https://github.com/tuusuario/charlybarber.git
 git push -u origin main
 ```
 
@@ -29,7 +29,8 @@ Agregar estas variables en el servicio Django:
 ```env
 SECRET_KEY=una-clave-larga-y-segura
 DEBUG=0
-ALLOWED_HOSTS=.railway.app
+ALLOWED_HOSTS=.railway.app,charlybarber.com.ar,www.charlybarber.com.ar
+CSRF_TRUSTED_ORIGINS=https://charlybarber.com.ar,https://www.charlybarber.com.ar
 ```
 
 Al agregar PostgreSQL en Railway, usar la variable `DATABASE_URL` que Railway provee.
@@ -39,6 +40,6 @@ Al agregar PostgreSQL en Railway, usar la variable `DATABASE_URL` que Railway pr
 1. Abrir la URL pública de Railway.
 2. Entrar a `/activar/`.
 3. Crear el usuario dueño.
-4. Cargar profesionales y revisar servicios/precios.
+4. Cargar profesionales y revisar servicios, stock, precios y horarios.
 
-El `Procfile` ejecuta automáticamente migraciones, collectstatic y Gunicorn.
+El `Procfile` ejecuta automáticamente migraciones, `collectstatic` y Gunicorn.

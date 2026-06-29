@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="panel-head">
+  <div><span class="eyebrow">INVENTARIO</span><h1>Stock del local.</h1></div>
+  <div class="panel-actions">
+    <a class="btn small" href="{% url 'stock_movement_create' %}">Movimiento</a>
+    <a class="btn small" href="{% url 'product_sale_create' %}">Venta</a>
+    <a class="btn copper small" href="{% url 'product_create' %}">+ Artículo</a>
+  </div>
+</header>
+<section class="day-summary">
+  <div><strong>{{ low_count }}</strong><span>alertas</span></div>
+  <p>{% if low_count %}Hay artículos en mínimo o por debajo del mínimo.{% else %}El stock está dentro de los mínimos configurados.{% endif %}</p>
+</section>
+<section class="finance-table">
+  <table>
+    <thead><tr><th>Artículo</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Precio</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td><a href="{% url 'product_edit' p.id %}"><strong>{{ p.name }}</strong></a>{% if p.sku %}<br><small>{{ p.sku }}</small>{% endif %}</td>
+          <td>{{ p.category|default:"-" }}</td>
+          <td>{{ p.current_stock }}</td>
+          <td>{{ p.min_stock }}</td>
+          <td>${{ p.price|floatformat:0 }}</td>
+          <td>{% if p.low_stock %}<span class="status cancelled">BAJO</span>{% elif p.active %}<span class="status completed">ACTIVO</span>{% else %}<span class="status">OCULTO</span>{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">Todavía no hay artículos cargados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="finance-table compact-table">
+  <table>
+    <thead><tr><th>Últimos movimientos</th><th>Tipo</th><th>Cantidad</th><th>Notas</th></tr></thead>
+    <tbody>
+      {% for m in movements %}
+        <tr><td>{{ m.product.name }}</td><td>{{ m.get_movement_type_display }}</td><td>{{ m.quantity }}</td><td>{{ m.notes|default:"-" }}</td></tr>
+      {% empty %}
+        <tr><td colspan="4">Sin movimientos todavía.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

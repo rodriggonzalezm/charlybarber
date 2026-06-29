@@ -1,1 +1,15 @@
-{% extends 'base.html' %}{% block content %}<header class="panel-head"><div><span class="eyebrow">CONFIGURACIÓN</span><h1>Servicios.</h1></div><a class="btn copper" href="{% url 'service_create' %}">+ Nuevo servicio</a></header><section class="team-list">{% for s in services %}<a href="{% url 'service_edit' s.id %}"><div><h3>{{s.name}}</h3><p>{{s.duration_minutes}} minutos · {% if s.active %}Disponible{% else %}Oculto{% endif %}</p></div><strong>${{s.price|floatformat:0}}</strong></a>{% endfor %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<header class="panel-head">
+  <div><span class="eyebrow">CONFIGURACIÓN</span><h1>Servicios.</h1></div>
+  <a class="btn copper" href="{% url 'service_create' %}">+ Nuevo servicio</a>
+</header>
+<section class="team-list">
+  {% for s in services %}
+    <a href="{% url 'service_edit' s.id %}">
+      <div><h3>{{ s.name }}</h3><p>{{ s.duration_minutes }} minutos · {% if s.active %}Disponible{% else %}Oculto{% endif %}</p></div>
+      <strong>${{ s.price|floatformat:0 }}</strong>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

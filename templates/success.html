@@ -1,1 +1,15 @@
-{% extends 'base.html' %}{% block content %}<section class="success"><div class="check">✓</div><span class="eyebrow">TURNO CONFIRMADO</span><h1>Nos vemos pronto, {{appointment.customer_name}}.</h1><div class="ticket"><div><span>{{appointment.date|date:'d'}}</span><b>{{appointment.date|date:'F'|upper}}</b></div><section><h3>{{appointment.service.name}}</h3><p>con {{appointment.barber.display_name}}</p><strong>{{appointment.start_time|time:'H:i'}} — {{appointment.end_time|time:'H:i'}}</strong></section></div><p>Guardamos tu lugar. Si necesitás cambiarlo, escribinos.</p><a class="btn whatsapp" href="{{whatsapp}}" target="_blank">Confirmar por WhatsApp</a><a class="text-link dark-link" href="{% url 'home' %}">Volver al inicio</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<section class="success">
+  <div class="check">✓</div>
+  <span class="eyebrow">TURNO CONFIRMADO</span>
+  <h1>Nos vemos pronto, {{ appointment.customer_name }}.</h1>
+  <div class="ticket">
+    <div><span>{{ appointment.date|date:'d' }}</span><b>{{ appointment.date|date:'F'|upper }}</b></div>
+    <section><h3>{{ appointment.service.name }}</h3><p>con {{ appointment.barber.display_name }}</p><strong>{{ appointment.start_time|time:'H:i' }} — {{ appointment.end_time|time:'H:i' }}</strong></section>
+  </div>
+  <p>Guardamos tu lugar. Si necesitás cambiarlo, escribinos.</p>
+  <a class="btn whatsapp" href="{{ whatsapp }}" target="_blank">Confirmar por WhatsApp</a>
+  <a class="text-link dark-link" href="{% url 'home' %}">Volver al inicio</a>
+</section>
+{% endblock %}

@@ -1,7 +1,5 @@
 {% extends 'base.html' %}
-
-{% block title %}Horarios · Joel Barber{% endblock %}
-
+{% block title %}Horarios · Charly Barber{% endblock %}
 {% block content %}
 <header class="panel-head">
   <div>
@@ -11,7 +9,6 @@
   </div>
   <a class="btn copper" href="{% url 'dashboard' %}">Ver agenda</a>
 </header>
-
 {% if is_owner %}
 <section class="day-summary">
   <p>Seleccioná un profesional para revisar o modificar sus horarios.</p>
@@ -24,7 +21,6 @@
   </form>
 </section>
 {% endif %}
-
 <section class="appointment-grid">
   <article class="detail-card">
     <h2>Horario actual</h2>
@@ -33,10 +29,7 @@
         <div class="schedule-row">
           <strong>{{ row.label }}</strong>
           {% if row.schedule %}
-            <span>
-              {{ row.schedule.start_time|time:'H:i' }} a {{ row.schedule.end_time|time:'H:i' }}
-              {% if not row.schedule.active %} · Inactivo{% endif %}
-            </span>
+            <span>{{ row.schedule.start_time|time:'H:i' }} a {{ row.schedule.end_time|time:'H:i' }}{% if not row.schedule.active %} · Inactivo{% endif %}</span>
           {% else %}
             <span>Sin horario cargado</span>
           {% endif %}
@@ -44,15 +37,10 @@
       {% endfor %}
     </div>
   </article>
-
   <article class="detail-card">
     <h2>Agregar o modificar</h2>
     <p>Elegí el día y guardá el rango horario. Si el día ya existe, se actualiza.</p>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button class="btn copper full">Guardar horario</button>
-    </form>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn copper full">Guardar horario</button></form>
   </article>
 </section>
 {% endblock %}

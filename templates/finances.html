@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="panel-head">
+  <div><span class="eyebrow">FINANZAS</span><h1>Resumen de tienda.</h1></div>
+  <form method="get" class="range-form">
+    <label>Desde</label><input type="date" name="start" value="{{ start }}">
+    <label>Hasta</label><input type="date" name="end" value="{{ end }}">
+    <button class="btn small">Filtrar</button>
+  </form>
+</header>
+<section class="finance-grid">
+  <article class="finance-card"><span>Total general</span><strong>${{ grand_total|floatformat:0 }}</strong></article>
+  <article class="finance-card"><span>Cortes realizados</span><strong>{{ cuts_count }}</strong></article>
+  <article class="finance-card"><span>Servicios</span><strong>${{ service_total|floatformat:0 }}</strong></article>
+  <article class="finance-card"><span>Artículos</span><strong>${{ product_total|floatformat:0 }}</strong></article>
+</section>
+<section class="finance-table">
+  <table>
+    <thead><tr><th>Barbero</th><th>Cortes atendidos</th><th>Total generado</th></tr></thead>
+    <tbody>
+      {% for row in barber_rows %}
+        <tr><td><strong>{{ row.barber__display_name }}</strong></td><td>{{ row.cuts }}</td><td>${{ row.total|floatformat:0 }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3">No hay cortes marcados como atendidos en este período.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="finance-table">
+  <table>
+    <thead><tr><th>Artículo vendido</th><th>Unidades</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for row in product_rows %}
+        <tr><td><strong>{{ row.product__name }}</strong></td><td>{{ row.units }}</td><td>${{ row.total|floatformat:0 }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3">No hay ventas de artículos en este período.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

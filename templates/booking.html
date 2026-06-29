@@ -1,1 +1,24 @@
-{% extends 'base.html' %}{% block title %}Reservar turno · Joel Barber{% endblock %}{% block content %}<section class="book-layout"><aside><span class="eyebrow">RESERVA ONLINE</span><h1>Tu próximo corte empieza acá.</h1><p>Elegí quién, cuándo y qué estilo. Cada turno dura una hora.</p><div class="book-info"><b>JOEL BARBER & TATTOO</b><span>Córdoba 33 · Plottier</span><span>0299 656-5853</span></div></aside><div class="book-card"><form method="post" id="booking-form" data-slots-url="{% url 'slots_api' %}">{% csrf_token %}<div class="step"><i>01</i><h2>Elegí el servicio</h2>{{form.service.errors}}{{form.service}}</div><div class="step"><i>02</i><h2>Profesional y fecha</h2>{{form.barber.errors}}{{form.barber}}{{form.date.errors}}{{form.date}}</div><div class="step"><i>03</i><h2>Horario disponible</h2>{{form.start_time.errors}}{{form.start_time}}<small id="slot-help">Los horarios ocupados no aparecen.</small></div><div class="step"><i>04</i><h2>Tus datos</h2>{{form.customer_name.errors}}{{form.customer_name.label_tag}}{{form.customer_name}}{{form.customer_phone.label_tag}}{{form.customer_phone}}{{form.customer_email.label_tag}}{{form.customer_email}}{{form.notes.label_tag}}{{form.notes}}</div>{% if form.non_field_errors %}{{form.non_field_errors}}{% endif %}<button class="btn copper full">Confirmar reserva</button><small class="legal">Al reservar aceptás recibir la confirmación por WhatsApp.</small></form></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Reservar turno · Charly Barber{% endblock %}
+{% block content %}
+<section class="book-layout">
+  <aside>
+    <span class="eyebrow">RESERVA ONLINE</span>
+    <h1>Tu próximo corte empieza acá.</h1>
+    <p>Elegí quién, cuándo y qué estilo. Cada turno dura una hora.</p>
+    <div class="book-info"><b>CHARLY BARBER</b><span>Rodhe 1840 · Neuquén</span><span>2996359238</span></div>
+  </aside>
+  <div class="book-card">
+    <form method="post" id="booking-form" data-slots-url="{% url 'slots_api' %}">
+      {% csrf_token %}
+      <div class="step"><i>01</i><h2>Elegí el servicio</h2>{{ form.service.errors }}{{ form.service }}</div>
+      <div class="step"><i>02</i><h2>Profesional y fecha</h2>{{ form.barber.errors }}{{ form.barber }}{{ form.date.errors }}{{ form.date }}</div>
+      <div class="step"><i>03</i><h2>Horario disponible</h2>{{ form.start_time.errors }}{{ form.start_time }}<small id="slot-help">Los horarios ocupados no aparecen.</small></div>
+      <div class="step"><i>04</i><h2>Tus datos</h2>{{ form.customer_name.errors }}{{ form.customer_name.label_tag }}{{ form.customer_name }}{{ form.customer_phone.label_tag }}{{ form.customer_phone }}{{ form.customer_email.label_tag }}{{ form.customer_email }}{{ form.notes.label_tag }}{{ form.notes }}</div>
+      {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+      <button class="btn copper full">Confirmar reserva</button>
+      <small class="legal">Al reservar aceptás recibir la confirmación por WhatsApp.</small>
+    </form>
+  </div>
+</section>
+{% endblock %}

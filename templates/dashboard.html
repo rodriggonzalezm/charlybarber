@@ -1,1 +1,55 @@
-{% extends 'base.html' %}{% block content %}<header class="panel-head"><div><span class="eyebrow">PANEL DEL EQUIPO</span><h1>Agenda del día.</h1></div><form method="get"><label>Ver fecha</label><input type="date" name="date" value="{{selected}}" onchange="this.form.submit()"></form></header><section class="day-summary"><div><strong>{{appointments|length}}</strong><span>turnos</span></div><p>{% if appointments %}Todo listo para una gran jornada.{% else %}No hay turnos para esta fecha.{% endif %}</p><a class="btn small" href="{% url 'booking' %}" target="_blank">+ Nuevo turno</a></section><section class="agenda">{% for a in appointments %}<a href="{% url 'appointment_detail' a.id %}" class="agenda-row"><time>{{a.start_time|time:'H:i'}}</time><i></i><div><b>{{a.customer_name}}</b><span>{{a.service.name}} · {{a.barber.display_name}}</span></div><strong class="status {{a.status}}">{{a.get_status_display}}</strong></a>{% empty %}<div class="empty"><span>✂</span><h3>La silla está libre.</h3><p>Compartí el enlace de reservas para llenar este día.</p></div>{% endfor %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<header class="panel-head">
+  <div>
+    <span class="eyebrow">PANEL DEL EQUIPO</span>
+    <h1>Agenda del día.</h1>
+    {% if auto_selected_next_day %}
+      <p>No había turnos para hoy, te llevé al próximo día con reservas.</p>
+    {% endif %}
+  </div>
+  <form method="get">
+    <label>Ver fecha</label>
+    <input type="date" name="date" value="{{ selected }}" onchange="this.form.submit()">
+  </form>
+</header>
+
+<section class="day-summary">
+  <div><strong>{{ appointments|length }}</strong><span>turnos</span></div>
+  <p>{% if appointments %}Turnos confirmados y pendientes para la fecha seleccionada.{% else %}No hay turnos para esta fecha.{% endif %}</p>
+  <a class="btn small" href="{% url 'booking' %}" target="_blank">+ Nuevo turno</a>
+</section>
+
+<section class="agenda">
+  {% for a in appointments %}
+    <a href="{% url 'appointment_detail' a.id %}" class="agenda-row">
+      <time>{{ a.start_time|time:'H:i' }}</time><i></i>
+      <div>
+        <b>{{ a.customer_name }}</b>
+        <span>{{ a.date|date:'d/m/Y' }} · {{ a.service.name }} · {{ a.barber.display_name }}</span>
+      </div>
+      <strong class="status {{ a.status }}">{{ a.get_status_display }}</strong>
+    </a>
+  {% empty %}
+    <div class="empty"><span>✂</span><h3>La silla está libre.</h3><p>Elegí otra fecha o compartí el enlace de reservas.</p></div>
+  {% endfor %}
+</section>
+
+<section class="upcoming-panel">
+  <header>
+    <span class="eyebrow">PRÓXIMOS TURNOS</span>
+    <h2>Reservas por venir</h2>
+  </header>
+  <div class="upcoming-list">
+    {% for a in upcoming %}
+      <a href="{% url 'appointment_detail' a.id %}">
+        <time>{{ a.date|date:'d/m' }} · {{ a.start_time|time:'H:i' }}</time>
+        <b>{{ a.customer_name }}</b>
+        <span>{{ a.service.name }} · {{ a.barber.display_name }} · {{ a.get_status_display }}</span>
+      </a>
+    {% empty %}
+      <p>No hay reservas próximas cargadas.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

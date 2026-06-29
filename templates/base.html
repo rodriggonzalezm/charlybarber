@@ -4,35 +4,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#11100e">
-  <title>{% block title %}Joel Barber & Tattoo{% endblock %}</title>
+  <meta name="theme-color" content="#09090b">
+  <title>{% block title %}Charly Barber{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'app.css' %}">
 </head>
 
 <body>
   <nav>
     <a class="logo" href="{% url 'home' %}">
-      <b>JB</b>
-      <span>JOEL<br>BARBER</span>
+      <b>CB</b>
+      <span>CHARLY<br>BARBER</span>
     </a>
 
     <div class="nav-links">
       {% if user.is_authenticated %}
         <a href="{% url 'dashboard' %}">Agenda</a>
-
-        <a href="{% url 'schedule_list' %}">
-          {% if user.barber.is_owner %}
-            Horarios
-          {% else %}
-            Mis horarios
-          {% endif %}
-        </a>
-
+        <a href="{% url 'schedule_list' %}">{% if user.barber.is_owner %}Horarios{% else %}Mis horarios{% endif %}</a>
         {% if user.barber.is_owner %}
           <a href="{% url 'staff_list' %}">Equipo</a>
           <a href="{% url 'service_list' %}">Servicios</a>
+          <a href="{% url 'stock_list' %}">Stock</a>
+          <a href="{% url 'finance_dashboard' %}">Finanzas</a>
         {% endif %}
-
         <form class="inline" method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button class="link">Salir</button>
@@ -41,7 +34,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="{% url 'login' %}">Ingresar</a>
-        <a class="btn small" href="{% url 'booking' %}">Reservar turno</a>
+        <a class="btn small flame" href="{% url 'booking' %}">Reservar turno</a>
       {% endif %}
     </div>
   </nav>
@@ -50,18 +43,16 @@
     {% for m in messages %}
       <div class="message">{{ m }}</div>
     {% endfor %}
-
     {% block content %}{% endblock %}
   </main>
 
   <footer>
     <div class="logo">
-      <b>JB</b>
-      <span>JOEL<br>BARBER</span>
+      <b>CB</b>
+      <span>CHARLY<br>BARBER</span>
     </div>
-
-    <p>Córdoba 33 · Plottier, Neuquén</p>
-    <p>© 2026 Joel Barber & Tattoo</p>
+    <p>Rodhe 1840 · Neuquén</p>
+    <p>© 2026 Charly Barber</p>
   </footer>
 
   <script src="{% static 'app.js' %}" defer></script>

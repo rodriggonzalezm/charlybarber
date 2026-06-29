@@ -13,7 +13,7 @@ ALLOWED_HOSTS = [
     h.strip()
     for h in os.getenv(
         "ALLOWED_HOSTS",
-        "localhost,127.0.0.1,.railway.app,joelbarber.up.railway.app,joelsbarbershop.com.ar,www.joelsbarbershop.com.ar",
+        "localhost,127.0.0.1,.railway.app,charlybarber.up.railway.app,charlybarber.com.ar,www.charlybarber.com.ar",
     ).split(",")
     if h.strip()
 ]
@@ -27,7 +27,7 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "CSRF_TRUSTED_ORIGINS",
-        "https://joelbarber.up.railway.app,https://joelsbarbershop.com.ar,https://www.joelsbarbershop.com.ar",
+        "https://charlybarber.up.railway.app,https://charlybarber.com.ar,https://www.charlybarber.com.ar",
     ).split(",")
     if origin.strip()
 ]

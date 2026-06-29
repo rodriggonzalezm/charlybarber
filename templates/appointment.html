@@ -1,1 +1,18 @@
-{% extends 'base.html' %}{% block content %}<header class="panel-head"><div><a href="{% url 'dashboard' %}?date={{appointment.date|date:'Y-m-d'}}">← Agenda</a><h1>{{appointment.start_time|time:'H:i'}} · {{appointment.customer_name}}</h1><p>{{appointment.date|date:'l d \d\e F'}} con {{appointment.barber.display_name}}</p></div></header><div class="appointment-grid"><section class="detail-card"><span class="eyebrow">DETALLE</span><h2>{{appointment.service.name}}</h2><p>{{appointment.customer_phone}}<br>{{appointment.customer_email|default:'Sin email'}}</p><div class="price"><span>Precio</span><strong>${{appointment.service.price|floatformat:0}}</strong></div></section><section class="detail-card"><h2>Actualizar turno</h2><form method="post">{% csrf_token %}{{form.as_p}}<button class="btn copper">Guardar</button></form></section></div>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<header class="panel-head">
+  <div><a href="{% url 'dashboard' %}?date={{ appointment.date|date:'Y-m-d' }}">← Agenda</a><h1>{{ appointment.start_time|time:'H:i' }} · {{ appointment.customer_name }}</h1><p>{{ appointment.date|date:'l d \d\e F' }} con {{ appointment.barber.display_name }}</p></div>
+</header>
+<div class="appointment-grid">
+  <section class="detail-card">
+    <span class="eyebrow">DETALLE</span>
+    <h2>{{ appointment.service.name }}</h2>
+    <p>{{ appointment.customer_phone }}<br>{{ appointment.customer_email|default:'Sin email' }}</p>
+    <div class="price"><span>Precio</span><strong>${{ appointment.service.price|floatformat:0 }}</strong></div>
+  </section>
+  <section class="detail-card">
+    <h2>Actualizar turno</h2>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn copper">Guardar</button></form>
+  </section>
+</div>
+{% endblock %}

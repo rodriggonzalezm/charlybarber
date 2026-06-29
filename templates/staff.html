@@ -1,1 +1,16 @@
-{% extends 'base.html' %}{% block content %}<header class="panel-head"><div><span class="eyebrow">EQUIPO</span><h1>Profesionales.</h1></div><a class="btn copper" href="{% url 'staff_create' %}">+ Agregar barbero</a></header><section class="team-list">{% for b in barbers %}<article><div class="avatar">{{b.display_name|slice:':1'}}</div><div><h3>{{b.display_name}}</h3><p>{{b.bio|default:'Profesional de Joel Barber'}} · @{{b.user.username}}</p></div><span>{% if b.is_owner %}ADMIN{% else %}BARBERO{% endif %}</span></article>{% endfor %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<header class="panel-head">
+  <div><span class="eyebrow">EQUIPO</span><h1>Profesionales.</h1></div>
+  <a class="btn copper" href="{% url 'staff_create' %}">+ Agregar barbero</a>
+</header>
+<section class="team-list">
+  {% for b in barbers %}
+    <article>
+      <div class="avatar">{{ b.display_name|slice:':1' }}</div>
+      <div><h3>{{ b.display_name }}</h3><p>{{ b.bio|default:'Profesional de Charly Barber' }} · @{{ b.user.username }}</p></div>
+      <span>{% if b.is_owner %}ADMIN{% else %}BARBERO{% endif %}</span>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}
